@@ -4,11 +4,11 @@
   "categories": ["helpers.calculate_value"],
   "codeowners": ["@GhislainC"],
   "config_flow": true,
-  "documentation": "https://github.com/GhislainC/ha_target_utils",
+  "documentation": "https://github.com/GhislainC/ha-target-utils",
   "integration_type": "service",
   "iot_class": "calculated",
-  "issue_tracker": "https://github.com/GhislainC/ha_target_utils/issues",
+  "issue_tracker": "https://github.com/GhislainC/ha-target-utils/issues",
   "requirements": [],
   "single_config_entry": true,
-  "version": "0.1.0"
+  "version": "0.1.1"
 }

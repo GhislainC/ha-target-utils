@@ -12,7 +12,7 @@ Requires Home Assistant 2026.11 or later.
 
 ## Installation
 
-1. In HACS, add `https://github.com/GhislainC/ha_target_utils` as a custom
+1. In HACS, add `https://github.com/GhislainC/ha-target-utils` as a custom
    repository of type *Integration*, and install **Target Utils**.
 2. Add this to `configuration.yaml` (see [why](#why-the-package)):
 
