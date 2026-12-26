@@ -1,0 +1,120 @@
+name: New Home Assistant
+
+# Runs the tests on each new beta and release of Home Assistant. Another
+# repository's release cannot start a workflow, so this one looks every day.
+# A failure opens an issue; close it to have that version tested again.
+
+on:
+  schedule:
+    - cron: "30 5 * * *"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Home Assistant version to test, instead of the newest ones
+        required: false
+
+permissions: {}
+
+concurrency:
+  group: homeassistant
+
+jobs:
+  versions:
+    runs-on: ubuntu-24.04
+    permissions:
+      issues: read
+    outputs:
+      versions: ${{ steps.select.outputs.versions }}
+    steps:
+      # The newest release, and the newest beta if it is for a later version,
+      # less those which already have an open issue. The test package follows
+      # Home Assistant release by release, under the same version numbers.
+      - name: Select the versions
+        id: select
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          if [[ -n $VERSION ]]; then
+            if [[ ! $VERSION =~ ^[0-9]{4}\.[0-9]+\.[0-9]+(b[0-9]+)?$ ]]; then
+              echo "::error::'$VERSION' is not a Home Assistant version"
+              exit 1
+            fi
+            versions=$(jq -cn --arg version "$VERSION" '[$version]')
+          else
+            newest=$(curl -sSf --retry 3 https://pypi.org/pypi/pytest-homeassistant/json | jq -c '
+              [.releases | to_entries[]
+               | select(any(.value[]; .yanked | not))
+               | .key as $version
+               | $version
+               | capture("^(?<year>[0-9]{4})\\.(?<month>[0-9]+)\\.(?<patch>[0-9]+)(b(?<beta>[0-9]+))?$")
+               | {$version, base: [.year, .month, .patch | tonumber],
+                  beta: (if .beta then .beta | tonumber else null end)}]
+              | (map(select(.beta == null)) | max_by(.base)) as $release
+              | (map(select(.beta != null)) | max_by([.base, .beta])) as $beta
+              | if $release == null then error("no release found on PyPI") else . end
+              | [$release.version,
+                 ($beta | select(. != null and .base > $release.base) | .version)]')
+            reported=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open \
+              --author "app/github-actions" --limit 100 --json title --jq '[.[].title]')
+            versions=$(jq -c --argjson reported "$reported" \
+              'map(select(("Tests fail on Home Assistant " + .) as $title
+                          | $reported | index($title) | not))' <<< "$newest")
+          fi
+          echo "Home Assistant to test: $versions"
+          echo "versions=$versions" >> "$GITHUB_OUTPUT"
+
+  pytest:
+    needs: versions
+    if: needs.versions.outputs.versions != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+    strategy:
+      fail-fast: false
+      matrix:
+        homeassistant: ${{ fromJSON(needs.versions.outputs.versions) }}
+    env:
+      HOMEASSISTANT: ${{ matrix.homeassistant }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+      # Apart from the tests, so that a failed installation opens no issue
+      - name: Install Home Assistant
+        run: >
+          uv run --isolated --no-project --python 3.14
+          --with "pytest-homeassistant[bluetooth]==$HOMEASSISTANT"
+          python -c "from homeassistant.const import __version__; print(__version__)"
+      - name: Test
+        id: pytest
+        run: >
+          uv run --isolated --no-project --python 3.14
+          --with "pytest-homeassistant[bluetooth]==$HOMEASSISTANT"
+          pytest -v
+      - name: Open an issue
+        if: failure() && steps.pytest.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          title="Tests fail on Home Assistant $HOMEASSISTANT"
+          open=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open \
+            --author "app/github-actions" --limit 100 --json title --jq '.[].title')
+          if grep -qxF "$title" <<< "$open"; then
+            exit 0
+          fi
+          gh issue create --repo "$GITHUB_REPOSITORY" --label bug --title "$title" \
+            --body "The tests fail on Home Assistant $HOMEASSISTANT: [see the run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID).
+
+          To reproduce:
+
+          \`\`\`shell
+          uv run --isolated --no-project --python 3.14 --with 'pytest-homeassistant[bluetooth]==$HOMEASSISTANT' pytest
+          \`\`\`
+
+          This version is not tested again while this issue is open."

@@ -5,7 +5,7 @@ on:
   push:
     branches: [main]
     tags: ["v*"]
-  # Home Assistant changes its internals without notice
+  # hassfest and HACS change their rules without notice
   schedule:
     - cron: "0 6 * * 1"
   workflow_dispatch:
