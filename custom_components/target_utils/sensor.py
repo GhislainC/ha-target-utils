@@ -75,14 +75,11 @@ class TargetSensor(SensorEntity):
 
     async def async_added_to_hass(self) -> None:
         """Start following the target."""
-        for event_type in (
-            er.EVENT_ENTITY_REGISTRY_UPDATED,
-            dr.EVENT_DEVICE_REGISTRY_UPDATED,
-            ar.EVENT_AREA_REGISTRY_UPDATED,
-        ):
-            self.async_on_remove(
-                self.hass.bus.async_listen(event_type, self._handle_change)
-            )
+        listen = self.hass.bus.async_listen
+        handle = self._handle_change
+        self.async_on_remove(listen(er.EVENT_ENTITY_REGISTRY_UPDATED, handle))
+        self.async_on_remove(listen(dr.EVENT_DEVICE_REGISTRY_UPDATED, handle))
+        self.async_on_remove(listen(ar.EVENT_AREA_REGISTRY_UPDATED, handle))
         if self._target.get(ATTR_ENTITY_ID) == ENTITY_MATCH_ALL:
             for track in (
                 async_track_state_added_domain,

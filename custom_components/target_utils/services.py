@@ -1,5 +1,7 @@
 """The target_utils.resolve action."""
 
+from typing import Any
+
 from homeassistant.auth.permissions.const import POLICY_READ
 from homeassistant.core import (
     HomeAssistant,
@@ -10,7 +12,7 @@ from homeassistant.core import (
 )
 from homeassistant.exceptions import UnknownUser
 from homeassistant.helpers import config_validation as cv
-import voluptuous as vol
+import probatio as vol
 
 from . import resolver
 from .const import (
@@ -65,12 +67,13 @@ async def _async_resolve(call: ServiceCall) -> ServiceResponse:
             if user.permissions.check_entity(entity_id, POLICY_READ)
         ]
 
-    return {
+    response: dict[str, Any] = {
         "entities": sorted(entities),
         "devices": sorted(resolved.devices),
         "areas": sorted(resolved.areas),
         "missing": missing,
     }
+    return response
 
 
 @callback

@@ -1,10 +1,13 @@
 """Test the template functions."""
 
+import inspect
+
 from homeassistant.core import Event, EventStateChangedData, HomeAssistant, callback
 from homeassistant.exceptions import TemplateError
 from homeassistant.helpers.event import (
     TrackTemplate,
     TrackTemplateResult,
+    TrackTemplateResultInfo,
     async_track_template_result,
 )
 from homeassistant.helpers.template import Template, TemplateEnvironment
@@ -89,7 +92,9 @@ async def test_environments_created_before_setup(
     # The package was imported by the tests: undo its registration for a moment
     with pytest.MonkeyPatch.context() as patch:
         patch.setattr(
-            TemplateEnvironment, "__init__", TemplateEnvironment.__init__.__wrapped__
+            TemplateEnvironment,
+            "__init__",
+            inspect.unwrap(TemplateEnvironment.__init__),
         )
         with pytest.raises(TemplateError):
             template.async_render(strict=strict)
@@ -126,7 +131,9 @@ async def test_error(hass: HomeAssistant) -> None:
         render(hass, "{{ resolve_target({'entity_id': 'nonsense'}) }}")
 
 
-async def _track(hass: HomeAssistant, template: str) -> tuple[list[object], object]:
+async def _track(
+    hass: HomeAssistant, template: str
+) -> tuple[list[object], TrackTemplateResultInfo]:
     results: list[object] = []
 
     @callback

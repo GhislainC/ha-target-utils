@@ -6,7 +6,7 @@ only one relying on its internals to add them.
 
 from collections.abc import Callable, Iterable, Mapping
 from functools import wraps
-from typing import Any
+from typing import Any, cast
 
 from homeassistant.const import ATTR_ENTITY_ID, CONF_EXCLUDE, ENTITY_MATCH_ALL
 from homeassistant.core import HomeAssistant, callback, split_entity_id
@@ -38,13 +38,13 @@ def _collecting_render_info() -> RenderInfo | None:
 def _track_group(hass: HomeAssistant, render_info: RenderInfo, entity_id: str) -> None:
     """Re-render when an entity which is, or may become, a group changes."""
     if hass.states.get(entity_id) is None:
-        render_info.entities.add(entity_id)  # type: ignore[attr-defined]
+        cast("set[str]", render_info.entities).add(entity_id)
         if "." in entity_id:
-            render_info.domains_lifecycle.add(  # type: ignore[attr-defined]
+            cast("set[str]", render_info.domains_lifecycle).add(
                 split_entity_id(entity_id)[0]
             )
     if resolver.async_is_group(hass, entity_id):
-        render_info.entities.add(entity_id)  # type: ignore[attr-defined]
+        cast("set[str]", render_info.entities).add(entity_id)
 
 
 def _track_target(
@@ -203,7 +203,7 @@ def patch_environment_class() -> None:
             self.add_extension(TargetUtilsExtension)
 
     setattr(patched_init, _PATCH_MARKER, True)
-    TemplateEnvironment.__init__ = patched_init  # type: ignore[method-assign]
+    TemplateEnvironment.__init__ = patched_init  # ty: ignore[invalid-assignment]
 
 
 @callback

@@ -6,7 +6,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers import label_registry as lr
 
-from .common import add_area, add_entity, add_group
+from .common import add_area, add_entity, add_group, get_state
 from .conftest import setup_integration
 
 
@@ -26,7 +26,7 @@ def _subentry(target: dict[str, Any], **data: Any) -> dict[str, Any]:
 
 
 def _entities(hass: HomeAssistant) -> list[str]:
-    state = hass.states.get("sensor.watched")
+    state = get_state(hass, "sensor.watched")
     assert state.state == str(len(state.attributes["entity_id"]))
     return state.attributes["entity_id"]
 
@@ -82,4 +82,4 @@ async def test_unload(hass: HomeAssistant) -> None:
     entry = await setup_integration(hass, [_subentry({"entity_id": ["light.a"]})])
 
     assert await hass.config_entries.async_unload(entry.entry_id)
-    assert hass.states.get("sensor.watched").state == "unavailable"
+    assert get_state(hass, "sensor.watched").state == "unavailable"

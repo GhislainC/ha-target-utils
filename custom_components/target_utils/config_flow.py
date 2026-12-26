@@ -12,7 +12,7 @@ from homeassistant.config_entries import (
 from homeassistant.const import CONF_NAME, CONF_TARGET, Platform
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import selector
-import voluptuous as vol
+import probatio as vol
 
 from . import resolver
 from .const import (

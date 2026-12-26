@@ -1,24 +1,30 @@
 """Test the resolve action."""
 
+from typing import Any
+
 from homeassistant.core import Context, HomeAssistant
 from homeassistant.exceptions import UnknownUser
+import probatio as vol
 import pytest
 from pytest_homeassistant.common import MockUser
-import voluptuous as vol
 
 from .common import add_area, add_entity
 from .conftest import setup_integration
 
 
-async def _resolve(hass: HomeAssistant, data: dict, **kwargs: object) -> dict:
-    return await hass.services.async_call(
+async def _resolve(
+    hass: HomeAssistant, data: dict, context: Context | None = None
+) -> dict[str, Any]:
+    response = await hass.services.async_call(
         "target_utils",
         "resolve",
         data,
         blocking=True,
         return_response=True,
-        **kwargs,
+        context=context,
     )
+    assert response is not None
+    return dict(response)
 
 
 async def test_resolve(hass: HomeAssistant) -> None:

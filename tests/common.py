@@ -2,7 +2,7 @@
 
 from typing import Any
 
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, State
 from homeassistant.helpers import area_registry as ar
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.group import GenericGroup
@@ -13,6 +13,13 @@ from pytest_homeassistant.common import MockEntity, MockEntityPlatform
 def render(hass: HomeAssistant, template: str, **variables: Any) -> Any:
     """Render a template."""
     return Template(template, hass).async_render(variables)
+
+
+def get_state(hass: HomeAssistant, entity_id: str) -> State:
+    """Return the state of an entity which must exist."""
+    state = hass.states.get(entity_id)
+    assert state is not None
+    return state
 
 
 def add_entity(

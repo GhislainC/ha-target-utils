@@ -4,6 +4,7 @@ from homeassistant.config_entries import SOURCE_USER
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 
+from .common import get_state
 from .conftest import setup_integration
 
 
@@ -42,7 +43,7 @@ async def test_target_sensor(hass: HomeAssistant) -> None:
     )
     assert result["type"] is FlowResultType.CREATE_ENTRY
     await hass.async_block_till_done()
-    assert hass.states.get("sensor.watched").state == "1"
+    assert get_state(hass, "sensor.watched").state == "1"
 
     subentry_id = next(iter(entry.subentries))
     result = await entry.start_subentry_reconfigure_flow(hass, subentry_id)
@@ -53,7 +54,7 @@ async def test_target_sensor(hass: HomeAssistant) -> None:
     )
     assert result["reason"] == "reconfigure_successful"
     await hass.async_block_till_done()
-    assert hass.states.get("sensor.watched").state == "2"
+    assert get_state(hass, "sensor.watched").state == "2"
 
     assert hass.config_entries.async_remove_subentry(entry, subentry_id)
     await hass.async_block_till_done()

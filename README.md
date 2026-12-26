@@ -151,9 +151,20 @@ conditions:
 
 ## Development
 
+With [uv](https://docs.astral.sh/uv/), which creates the environment on the
+first run:
+
 ```shell
-uv venv --python 3.14
-uv pip install -r requirements_test.txt
-.venv/bin/pytest
-.venv/bin/ruff check . && .venv/bin/ruff format --check .
+uv run pytest
+uv run ruff check
+uv run ruff format
+uv run ty check
+```
+
+[prek](https://github.com/j178/prek) runs the linters, the formatter and the type
+checker before each commit:
+
+```shell
+uv run prek install
+uv run prek run --all-files
 ```
