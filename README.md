@@ -172,6 +172,9 @@ uv run prek install
 uv run prek run --all-files
 ```
 
+The tests also run on each new Home Assistant beta and release, and an issue is
+opened if they fail.
+
 ## Releasing
 
 Changes reach `main` through squash merged pull requests. Each has one label,
