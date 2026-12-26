@@ -152,36 +152,7 @@ conditions:
   - "{{ in_target(trigger.entity_id, target) }}"
 ```
 
-## Development
+## Contributing
 
-With [uv](https://docs.astral.sh/uv/), which creates the environment on the
-first run:
-
-```shell
-uv run pytest
-uv run ruff check
-uv run ruff format
-uv run ty check
-```
-
-[prek](https://github.com/j178/prek) runs the linters, the formatter and the type
-checker before each commit:
-
-```shell
-uv run prek install
-uv run prek run --all-files
-```
-
-The tests also run on each new Home Assistant beta and release, and an issue is
-opened if they fail.
-
-## Releasing
-
-Changes reach `main` through squash merged pull requests. Each has one label,
-which sets its section in the release notes and the next version:
-`breaking-change` or `enhancement` (minor version), `bug`, `documentation`,
-`maintenance` or `dependencies` (patch version), or `skip-changelog`.
-
-Release Drafter keeps a draft release up to date. Publishing it is the release:
-a workflow writes the version of the tag in `manifest.json` and attaches the zip
-which HACS installs.
+Bug reports, ideas and pull requests are welcome: see
+[CONTRIBUTING.md](CONTRIBUTING.md).
