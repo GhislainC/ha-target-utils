@@ -1,6 +1,7 @@
 {
   "domain": "target_utils",
   "name": "Target Utils",
+  "categories": ["helpers.calculate_value"],
   "codeowners": ["@GhislainC"],
   "config_flow": true,
   "documentation": "https://github.com/GhislainC/ha_target_utils",
