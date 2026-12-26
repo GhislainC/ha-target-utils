@@ -1,0 +1,35 @@
+name: Bug report
+description: Something does not work as described
+labels: [bug]
+body:
+  - type: input
+    id: ha_version
+    attributes:
+      label: Home Assistant version
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Target Utils version
+    validations:
+      required: true
+  - type: dropdown
+    id: package
+    attributes:
+      label: Is the package from the README in configuration.yaml?
+      options: ["Yes", "No"]
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happens, and what did you expect?
+      description: Include the template or action and the target.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Related log lines
+      render: text

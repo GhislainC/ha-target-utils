@@ -1,0 +1,10 @@
+{
+  "entity": {
+    "sensor": {
+      "target": { "default": "mdi:target" }
+    }
+  },
+  "services": {
+    "resolve": { "service": "mdi:target" }
+  }
+}

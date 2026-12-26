@@ -1,0 +1,71 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Target Utils",
+        "description": "Add the template functions, the resolve action and target sensors."
+      }
+    }
+  },
+  "config_subentries": {
+    "target": {
+      "entry_type": "Target sensor",
+      "initiate_flow": {
+        "user": "Add target sensor",
+        "reconfigure": "Change target sensor"
+      },
+      "step": {
+        "user": {
+          "title": "Add target sensor",
+          "data": {
+            "name": "Name",
+            "target": "Target",
+            "domain": "Domains",
+            "expand_group": "Expand groups",
+            "primary_entities_only": "Primary entities only"
+          },
+          "data_description": {
+            "domain": "Only keep the entities of these domains."
+          }
+        },
+        "reconfigure": {
+          "title": "Change target sensor",
+          "data": {
+            "name": "Name",
+            "target": "Target",
+            "domain": "Domains",
+            "expand_group": "Expand groups",
+            "primary_entities_only": "Primary entities only"
+          },
+          "data_description": {
+            "domain": "Only keep the entities of these domains."
+          }
+        }
+      },
+      "error": {
+        "empty_target": "Select at least one entity, device, area, floor or label.",
+        "invalid_target": "This target is not valid."
+      }
+    }
+  },
+  "services": {
+    "resolve": {
+      "name": "Resolve target",
+      "description": "Returns the entities, devices and areas a target selects.",
+      "fields": {
+        "domain": {
+          "name": "Domains",
+          "description": "Only keep the entities of these domains."
+        },
+        "expand_group": {
+          "name": "Expand groups",
+          "description": "Replace a targeted group by its members."
+        },
+        "primary_entities_only": {
+          "name": "Primary entities only",
+          "description": "Skip configuration and diagnostic entities of targeted devices, areas and floors."
+        }
+      }
+    }
+  }
+}

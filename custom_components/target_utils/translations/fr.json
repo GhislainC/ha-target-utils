@@ -1,0 +1,71 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Target Utils",
+        "description": "Ajouter les fonctions de template, l'action de résolution et les capteurs de cible."
+      }
+    }
+  },
+  "config_subentries": {
+    "target": {
+      "entry_type": "Capteur de cible",
+      "initiate_flow": {
+        "user": "Ajouter un capteur de cible",
+        "reconfigure": "Modifier le capteur de cible"
+      },
+      "step": {
+        "user": {
+          "title": "Ajouter un capteur de cible",
+          "data": {
+            "name": "Nom",
+            "target": "Cible",
+            "domain": "Domaines",
+            "expand_group": "Développer les groupes",
+            "primary_entities_only": "Entités principales uniquement"
+          },
+          "data_description": {
+            "domain": "Ne garder que les entités de ces domaines."
+          }
+        },
+        "reconfigure": {
+          "title": "Modifier le capteur de cible",
+          "data": {
+            "name": "Nom",
+            "target": "Cible",
+            "domain": "Domaines",
+            "expand_group": "Développer les groupes",
+            "primary_entities_only": "Entités principales uniquement"
+          },
+          "data_description": {
+            "domain": "Ne garder que les entités de ces domaines."
+          }
+        }
+      },
+      "error": {
+        "empty_target": "Sélectionnez au moins une entité, un appareil, une pièce, un étage ou une étiquette.",
+        "invalid_target": "Cette cible n'est pas valide."
+      }
+    }
+  },
+  "services": {
+    "resolve": {
+      "name": "Résoudre une cible",
+      "description": "Renvoie les entités, appareils et pièces sélectionnés par une cible.",
+      "fields": {
+        "domain": {
+          "name": "Domaines",
+          "description": "Ne garder que les entités de ces domaines."
+        },
+        "expand_group": {
+          "name": "Développer les groupes",
+          "description": "Remplacer un groupe ciblé par ses membres."
+        },
+        "primary_entities_only": {
+          "name": "Entités principales uniquement",
+          "description": "Ignorer les entités de configuration et de diagnostic des appareils, pièces et étages ciblés."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+# Home Assistant and its pytest fixtures. Use the release matching the Home
+# Assistant version to test against.
+pytest-homeassistant==2026.12.3
+ruff
+# Home Assistant pins its Bluetooth stack in package_constraints.txt, which pip
+# does not read. A newer habluetooth breaks every test's setup.
+habluetooth==7.2.1
