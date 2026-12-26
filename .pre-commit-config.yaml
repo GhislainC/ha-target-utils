@@ -12,6 +12,7 @@ repos:
       - id: check-yaml
       - id: check-merge-conflict
       - id: check-added-large-files
+        exclude: ^uv\.lock$
 
   - repo: local
     hooks:

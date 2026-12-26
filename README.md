@@ -8,12 +8,15 @@ dictionaries (`entity_id`, `device_id`, `area_id`, `floor_id`, `label_id` and
 Targets are resolved by Home Assistant's own code, so they mean here exactly what
 they mean in an action.
 
-Requires Home Assistant 2026.11 or later.
+Requires Home Assistant 2026.11.0 or later.
 
 ## Installation
 
 1. In HACS, add `https://github.com/GhislainC/ha-target-utils` as a custom
-   repository of type *Integration*, and install **Target Utils**.
+   repository of type *Integration*, and install **Target Utils**. Or, by hand,
+   unzip `target_utils.zip` from the
+   [latest release](https://github.com/GhislainC/ha-target-utils/releases/latest)
+   into `custom_components/target_utils` in your configuration folder.
 2. Add this to `configuration.yaml` (see [why](#why-the-package)):
 
    ```yaml
@@ -168,3 +171,14 @@ checker before each commit:
 uv run prek install
 uv run prek run --all-files
 ```
+
+## Releasing
+
+Changes reach `main` through squash merged pull requests. Each has one label,
+which sets its section in the release notes and the next version:
+`breaking-change` or `enhancement` (minor version), `bug`, `documentation`,
+`maintenance` or `dependencies` (patch version), or `skip-changelog`.
+
+Release Drafter keeps a draft release up to date. Publishing it is the release:
+a workflow writes the version of the tag in `manifest.json` and attaches the zip
+which HACS installs.

@@ -5,7 +5,7 @@ on:
   push:
     branches: [main]
     tags: ["v*"]
-  # Home Assistant changes the internals this relies on without notice
+  # Home Assistant changes its internals without notice
   schedule:
     - cron: "0 6 * * 1"
   workflow_dispatch:
@@ -22,13 +22,25 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
       - run: uv run --locked prek run --all-files --show-diff-on-failure
 
+  versions:
+    runs-on: ubuntu-24.04
+    outputs:
+      homeassistant: ${{ steps.read.outputs.homeassistant }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      # The oldest supported Home Assistant, and the one of uv.lock
+      - id: read
+        run: echo "homeassistant=$(jq -c '[.homeassistant, "locked"]' hacs.json)" >> "$GITHUB_OUTPUT"
+
   pytest:
+    needs: versions
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
-        # The oldest supported Home Assistant. The locked one is added below.
-        homeassistant: ["2026.11.3", "locked"]
+        homeassistant: ${{ fromJSON(needs.versions.outputs.homeassistant) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -37,9 +49,11 @@ jobs:
       - if: matrix.homeassistant == 'locked'
         run: uv run --locked pytest -v
       - if: matrix.homeassistant != 'locked'
+        env:
+          HOMEASSISTANT: ${{ matrix.homeassistant }}
         run: >
           uv run --isolated --no-project --python 3.14
-          --with "pytest-homeassistant[bluetooth]==${{ matrix.homeassistant }}"
+          --with "pytest-homeassistant[bluetooth]==$HOMEASSISTANT"
           pytest -v
 
   hassfest:
@@ -56,3 +70,18 @@ jobs:
       - uses: hacs/action@d556e736723344f83838d08488c983a15381059a  # 22.5.0
         with:
           category: integration
+
+  # The one check required to merge, so that the branch rules do not change with
+  # the jobs above.
+  checks:
+    if: always()
+    needs: [lint, versions, pytest, hassfest, hacs]
+    runs-on: ubuntu-24.04
+    steps:
+      - env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          for result in $RESULTS; do
+            test "$result" = success || exit 1
+          done

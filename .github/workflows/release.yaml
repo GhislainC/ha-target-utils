@@ -1,0 +1,46 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+jobs:
+  zip:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      # HACS installs this zip: the integration's files at its root, with the
+      # version of the tag in manifest.json.
+      - name: Build the zip
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+          if [[ ! $TAG =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-?(a|b|rc|alpha|beta)\.?[0-9]+)?$ ]]; then
+            echo "::error::'$TAG' is not a version tag such as v1.2.3"
+            exit 1
+          fi
+          manifests=(custom_components/*/manifest.json)
+          if [[ ${#manifests[@]} -ne 1 ]]; then
+            echo "::error::Expected one integration, found ${#manifests[@]}"
+            exit 1
+          fi
+          directory=$(dirname "${manifests[0]}")
+          zip_file="$PWD/$(basename "$directory").zip"
+          jq --arg version "${TAG#v}" '.version = $version' "${manifests[0]}" > manifest.tmp
+          mv manifest.tmp "${manifests[0]}"
+          (cd "$directory" && zip -r "$zip_file" .)
+          echo "ZIP_FILE=$zip_file" >> "$GITHUB_ENV"
+
+      - name: Attach the zip to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" "$ZIP_FILE" --clobber --repo "$GITHUB_REPOSITORY"

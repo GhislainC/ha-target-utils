@@ -1,0 +1,42 @@
+name-template: "v$RESOLVED_VERSION"
+tag-template: "v$RESOLVED_VERSION"
+change-template: "- $CHANGE_TITLE ($CHANGE_REFERENCE) $CHANGE_AUTHORS"
+change-title-escapes: '\<*_&'
+
+categories:
+  - type: pre-exclude
+    when:
+      label: skip-changelog
+  # A major version from 1.0 on
+  - title: "🚨 Breaking changes"
+    semver-increment: minor
+    when:
+      label: breaking-change
+  - title: "✨ New features"
+    semver-increment: minor
+    when:
+      label: enhancement
+  - title: "🐛 Bug fixes"
+    semver-increment: patch
+    when:
+      label: bug
+  - title: "📚 Documentation"
+    semver-increment: patch
+    when:
+      label: documentation
+  - title: "🧰 Maintenance"
+    semver-increment: patch
+    when:
+      label: maintenance
+  - title: "⬆️ Dependency updates"
+    semver-increment: patch
+    collapse-after: 3
+    when:
+      label: dependencies
+  - type: version-resolver
+    semver-increment: patch
+
+template: |
+  $CHANGES
+
+  **Reminder:** to use the filter form (`target | resolve_target`) or `x is in_target(target)` in automations, scripts or template entities, Target Utils must be added as a package in `configuration.yaml`: see the [installation steps](https://github.com/GhislainC/ha-target-utils#installation) and [why](https://github.com/GhislainC/ha-target-utils#why-the-package).
