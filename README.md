@@ -149,19 +149,6 @@ conditions:
   - "{{ in_target(trigger.entity_id, target) }}"
 ```
 
-## Coming from a `resolve_target` macro
-
-Replace the import and the `as_function` wrapper:
-
-```jinja
-{# before #}
-{% from "target_utils.jinja" import resolve_target %}
-{{ (resolve_target|as_function)(target) }}
-
-{# after #}
-{{ resolve_target(target) }}
-```
-
 ## Development
 
 ```shell
