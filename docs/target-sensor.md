@@ -2,7 +2,8 @@
 
 A sensor which follows a target. Its state is the number of entities the target
 selects, and its `entity_id` attribute lists them. It follows changes of areas,
-devices, labels and groups, so it can be used in dashboards and as a trigger.
+devices, labels and groups, so it can be used in dashboards and as a trigger. A
+sensor never counts itself, even when its target includes it.
 
 ## Add a sensor
 

@@ -27,13 +27,17 @@ actions:
 ## Light the room being cleaned
 
 Light the room a vacuum cleaner is in and darken the rest of the floor, ignoring
-groups. `sensor.vacuum_area` stands for an entity whose state is an area ID.
+groups. `sensor.vacuum_area` stands for an entity whose state is an area ID. The
+condition keeps the lights as they are when that state is not an area of the
+floor, for example when the sensor is unavailable.
 
 ```yaml
 alias: Light the room being cleaned
 triggers:
   - trigger: state
     entity_id: sensor.vacuum_area
+conditions:
+  - "{{ states('sensor.vacuum_area') in floor_areas('ground_floor') }}"
 actions:
   - variables:
       room:
@@ -113,13 +117,15 @@ Add a *Markdown* card with this content:
 ## Find what a target is missing
 
 An area or label removed by mistake silently makes an automation do less. This
-one tells you:
+one tells you, when Home Assistant starts and every day at noon:
 
 ```yaml
 alias: Report a target which points to something missing
 triggers:
   - trigger: homeassistant
     event: start
+  - trigger: time
+    at: "12:00:00"
 actions:
   - variables:
       target:

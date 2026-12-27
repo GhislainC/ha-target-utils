@@ -35,16 +35,26 @@ In the example house of this documentation, the result is:
 
 ![Three templates and their results in the template editor](images/template.png)
 
-## Use it in an action
+## Use it in a script
 
-The same list can be the target of an action:
+The same list can be the target of an action. Try it in a script:
+
+1. Go to *Settings > Automations & scenes > Scripts* and create a script.
+2. Open the three-dot menu and choose *Edit in YAML*.
+3. Paste this, with your floor, then save and run it.
 
 ```yaml
-- action: light.turn_off
-  target:
-    entity_id: >
-      {{ resolve_target({'floor_id': 'ground_floor'}, domain='light')
-         | select('is_state', 'on') | list }}
+alias: Turn off the lights downstairs
+sequence:
+  - variables:
+      on_lights: >
+        {{ resolve_target({'floor_id': 'ground_floor'}, domain='light')
+           | select('is_state', 'on') | list }}
+  - if: "{{ on_lights | count > 0 }}"
+    then:
+      - action: light.turn_off
+        target:
+          entity_id: "{{ on_lights }}"
 ```
 
 This turns off the lights of the floor which are on. The

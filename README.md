@@ -59,6 +59,12 @@ Requires Home Assistant 2026.11.0 or later.
 [Full instructions](https://ghislainc.github.io/ha-target-utils/installation/),
 also to install by hand.
 
+## Why the package
+
+Without it, automations which use a filter or the `is in_target` test are
+disabled at each start:
+[why the package](https://ghislainc.github.io/ha-target-utils/installation/#why-the-package).
+
 <!-- ha-marketplace:exclude-end -->
 
 ## Contributing
