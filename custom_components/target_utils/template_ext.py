@@ -184,8 +184,8 @@ class TargetUtilsExtension(BaseTemplateExtension):
 def patch_environment_class() -> None:
     """Add the extension to the environments created from now on.
 
-    Called on import: with the package described in the README, this happens
-    while the configuration loads, before any template of it is compiled.
+    Called on import: with the package described in docs/installation.md, this
+    happens while the configuration loads, before any template of it is compiled.
     """
     original = TemplateEnvironment.__init__
     if getattr(original, _PATCH_MARKER, False):

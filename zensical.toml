@@ -1,0 +1,65 @@
+# The documentation site: `uv run --group docs zensical serve`
+[project]
+site_name = "Target Utils"
+site_description = "Template functions, an action and a sensor for Home Assistant targets"
+site_url = "https://ghislainc.github.io/ha-target-utils/"
+repo_url = "https://github.com/GhislainC/ha-target-utils"
+repo_name = "GhislainC/ha-target-utils"
+edit_uri = "edit/main/docs/"
+copyright = "MIT licence. Not affiliated with Home Assistant."
+
+nav = [
+  { "Home" = "index.md" },
+  { "Installation" = "installation.md" },
+  { "First steps" = "first-steps.md" },
+  { "Template functions" = "template-functions.md" },
+  { "Resolve action" = "action.md" },
+  { "Target sensor" = "target-sensor.md" },
+  { "Recipes" = "recipes.md" },
+  { "Troubleshooting" = "troubleshooting.md" },
+]
+
+[project.theme]
+language = "en"
+logo = "images/icon.png"
+favicon = "images/icon.png"
+features = [
+  "content.action.edit",
+  "content.code.copy",
+  "content.tabs.link",
+  "navigation.footer",
+  "navigation.top",
+  "search.highlight",
+]
+
+[project.theme.icon]
+repo = "fontawesome/brands/github"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to system preference"
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+def_list = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+pymdownx.details = {}
+pymdownx.highlight = {}
+pymdownx.superfences = {}
+pymdownx.tabbed.alternate_style = true

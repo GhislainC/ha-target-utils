@@ -6,3 +6,6 @@ __pycache__/
 coverage.xml
 .ruff_cache/
 tests/testing_config/
+# Documentation site
+site/
+.cache/

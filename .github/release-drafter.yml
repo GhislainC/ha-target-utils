@@ -39,4 +39,4 @@ categories:
 template: |
   $CHANGES
 
-  **Reminder:** to use the filter form (`target | resolve_target`) or `x is in_target(target)` in automations, scripts or template entities, Target Utils must be added as a package in `configuration.yaml`: see the [installation steps](https://github.com/GhislainC/ha-target-utils#installation) and [why](https://github.com/GhislainC/ha-target-utils#why-the-package).
+  **Reminder:** to use the filter form (`target | resolve_target`) or `x is in_target(target)` in automations, scripts or template entities, Target Utils must be added as a package in `configuration.yaml`: see the [installation steps](https://ghislainc.github.io/ha-target-utils/installation/) and [why](https://ghislainc.github.io/ha-target-utils/installation/#why-the-package).

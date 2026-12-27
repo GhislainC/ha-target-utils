@@ -53,11 +53,37 @@ opened if they fail.
 
 - One subject per pull request.
 - A test for each fix or new feature.
-- The README updated when the behaviour changes.
+- The documentation updated when the behaviour changes (see below).
 - New or changed texts in `strings.json`, in `translations/en.json` (an
   identical copy) and in `translations/fr.json`, all under
   `custom_components/target_utils/`.
 - The `version` of `manifest.json` left at `0.0.0`: releasing sets it.
+
+## Documentation
+
+The full documentation is in [docs/](docs/) and is published at
+<https://ghislainc.github.io/ha-target-utils/> when it reaches `main`. The README
+is only a short presentation: the main features, the installation and links.
+
+To preview it while writing, or to build it as the checks do:
+
+```shell
+uv run --group docs zensical serve
+uv run --group docs zensical build --clean --strict
+```
+
+Write for someone who has just started with Home Assistant:
+
+- Say what something is for before how it works, and explain a term the first
+  time it is used.
+- Show the way through the user interface first, then YAML.
+- Give complete examples which can be pasted, and run them before documenting
+  their result.
+- Use clear, short sentences, and headings which say what the reader wants to do.
+- Give every image an alternative text, and never rely on colour alone.
+- Take screenshots from a demo installation: never show personal names,
+  addresses or devices. Keep each image under 500 kB, in `docs/images/`.
+- A new page is added to `nav` in [zensical.toml](zensical.toml).
 
 ## Pull requests
 

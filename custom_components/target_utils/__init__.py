@@ -11,9 +11,9 @@ from homeassistant.helpers.typing import ConfigType
 from .const import DOMAIN
 from .services import async_setup_services
 
-# Registered on import, which can happen before any setup (see the README). It
-# relies on Home Assistant internals, so a failure must not take the action and
-# the sensors down with it.
+# Registered on import, which can happen before any setup (see
+# docs/installation.md). It relies on Home Assistant internals, so a failure must
+# not take the action and the sensors down with it.
 try:
     from . import template_ext
 
