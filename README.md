@@ -14,9 +14,10 @@ Requires Home Assistant 2026.11.0 or later.
 
 ## Installation
 
-In HACS, add `https://github.com/GhislainC/ha-target-utils` as a custom
-repository of type *Integration*, and install **Target Utils**. Or, by hand,
-unzip `target_utils.zip` from the
+[![Open this repository in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=GhislainC&repository=ha-target-utils&category=integration)
+
+Use this button to open the repository in HACS, and download **Target Utils**.
+Or, by hand, unzip `target_utils.zip` from the
 [latest release](https://github.com/GhislainC/ha-target-utils/releases/latest)
 into `custom_components/target_utils` in your configuration folder.
 
