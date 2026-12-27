@@ -10,14 +10,21 @@ they mean in an action.
 
 Requires Home Assistant 2026.11.0 or later.
 
+<!-- ha-marketplace:exclude-start -->
+
 ## Installation
 
-1. In HACS, add `https://github.com/GhislainC/ha-target-utils` as a custom
-   repository of type *Integration*, and install **Target Utils**. Or, by hand,
-   unzip `target_utils.zip` from the
-   [latest release](https://github.com/GhislainC/ha-target-utils/releases/latest)
-   into `custom_components/target_utils` in your configuration folder.
-2. Add this to `configuration.yaml` (see [why](#why-the-package)):
+In HACS, add `https://github.com/GhislainC/ha-target-utils` as a custom
+repository of type *Integration*, and install **Target Utils**. Or, by hand,
+unzip `target_utils.zip` from the
+[latest release](https://github.com/GhislainC/ha-target-utils/releases/latest)
+into `custom_components/target_utils` in your configuration folder.
+
+<!-- ha-marketplace:exclude-end -->
+
+## Setup
+
+1. Add this to `configuration.yaml` (see [why](#why-the-package)):
 
    ```yaml
    homeassistant:
@@ -26,8 +33,8 @@ Requires Home Assistant 2026.11.0 or later.
          target_utils:
    ```
 
-3. Restart Home Assistant.
-4. Go to *Settings > Devices & services > Add integration* and pick
+2. Restart Home Assistant.
+3. Go to *Settings > Devices & services > Add integration* and pick
    **Target Utils**.
 
 ### Why the package
