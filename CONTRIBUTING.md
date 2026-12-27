@@ -62,8 +62,13 @@ opened if they fail.
 ## Documentation
 
 The full documentation is in [docs/](docs/) and is published at
-<https://ghislainc.github.io/ha-target-utils/> when it reaches `main`. The README
-is only a short presentation: the main features, the installation and links.
+<https://ghislainc.github.io/ha-target-utils/> when a release is
+published, so that it describes what users can install. The README is only a
+short presentation: the main features, the installation and links.
+
+A correction which cannot wait for a release is published by running the
+*Documentation* workflow by hand on `main`. That publishes everything on `main`,
+including what is not released yet.
 
 To preview it while writing, or to build it as the checks do:
 
@@ -110,7 +115,8 @@ The instructions for coding agents are in [AGENTS.md](AGENTS.md).
 
 For the maintainer. Release Drafter keeps a draft release up to date. Publishing
 it is the release: a workflow writes the version of the tag in `manifest.json`
-and attaches the zip which HACS installs.
+and attaches the zip which HACS installs, and another publishes the
+documentation.
 
 ## Licence
 
