@@ -4,7 +4,7 @@
   "categories": ["helpers.calculate_value"],
   "codeowners": ["@GhislainC"],
   "config_flow": true,
-  "documentation": "https://github.com/GhislainC/ha-target-utils",
+  "documentation": "https://ghislainc.github.io/ha-target-utils/",
   "integration_type": "service",
   "iot_class": "calculated",
   "issue_tracker": "https://github.com/GhislainC/ha-target-utils/issues",

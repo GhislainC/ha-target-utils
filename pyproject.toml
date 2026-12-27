@@ -15,6 +15,10 @@ dev = [
     "ruff",
     "ty",
 ]
+# The documentation site, built by .github/workflows/
+docs = [
+    "zensical",
+]
 
 [tool.uv]
 package = false

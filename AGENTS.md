@@ -16,12 +16,15 @@ In `custom_components/target_utils/`:
 - `sensor.py`: the target sensors.
 - `config_flow.py`, `const.py`.
 
+The documentation site is in `docs/`, with its navigation in `zensical.toml`.
+
 ## Commands
 
 ```shell
 uv run pytest                                   # all tests
 uv run pytest tests/test_template.py -k NAME   # some tests
 uv run prek run --all-files                     # lint, format, type check
+uv run --group docs zensical build --clean --strict   # documentation
 ```
 
 Always go through `uv run`, never a global Python or `pip`. The tests and `prek`
@@ -58,6 +61,15 @@ must pass before you say the work is done. Say what you did not run.
 - Schemas use `probatio`, not `voluptuous`.
 - Test a template function in each form it has (function, filter, test), and
   that templates render again when its result changes.
+
+## Documentation
+
+Follow *Documentation* in [CONTRIBUTING.md](CONTRIBUTING.md). In short:
+
+- The README stays a short presentation. Details go in `docs/`.
+- Write for beginners: the user interface first, then YAML.
+- Run every example before stating its result. Do not invent output.
+- Screenshots come from a demo installation, never from the user's.
 
 ## Git and GitHub
 
