@@ -37,6 +37,10 @@ jobs:
   pytest:
     needs: versions
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      # To authenticate the coverage upload to Codecov, without a token
+      id-token: write
     strategy:
       fail-fast: false
       matrix:
@@ -47,7 +51,7 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
       - if: matrix.homeassistant == 'locked'
-        run: uv run --locked pytest -v
+        run: uv run --locked pytest -v --cov --cov-report=term --cov-report=xml
       - if: matrix.homeassistant != 'locked'
         env:
           HOMEASSISTANT: ${{ matrix.homeassistant }}
@@ -55,6 +59,14 @@ jobs:
           uv run --isolated --no-project --python 3.14
           --with "pytest-homeassistant[bluetooth]==$HOMEASSISTANT"
           pytest -v
+      # Codecov being down must not block a merge
+      - if: matrix.homeassistant == 'locked'
+        continue-on-error: true
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32  # v7.2.0
+        with:
+          use_oidc: true
+          disable_search: true
+          files: coverage.xml
 
   hassfest:
     runs-on: ubuntu-24.04
