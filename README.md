@@ -1,5 +1,7 @@
 # Target Utils
 
+[![Coverage](https://codecov.io/gh/GhislainC/ha-target-utils/graph/badge.svg)](https://codecov.io/gh/GhislainC/ha-target-utils)
+
 Template functions, an action and a sensor around Home Assistant
 [target](https://www.home-assistant.io/docs/scripts/perform-actions/#targeting-areas-and-devices)
 dictionaries (`entity_id`, `device_id`, `area_id`, `floor_id`, `label_id` and

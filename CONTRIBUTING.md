@@ -23,6 +23,12 @@ uv run ruff format
 uv run ty check
 ```
 
+To see which lines the tests do not cover:
+
+```shell
+uv run pytest --cov --cov-report=term-missing
+```
+
 [prek](https://github.com/j178/prek) runs the linters, the formatter and the type
 checker before each commit:
 
