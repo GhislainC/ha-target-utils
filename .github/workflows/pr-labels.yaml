@@ -13,6 +13,11 @@ jobs:
   # The label decides the release notes section and the next version
   labels:
     runs-on: ubuntu-24.04
+    # Two runs at once could each add their label. Cancelling one could leave
+    # none, so they wait for each other.
+    concurrency:
+      group: pr-labels-${{ github.event.pull_request.number }}
+      cancel-in-progress: false
     permissions:
       pull-requests: write
     steps:
@@ -38,9 +43,12 @@ jobs:
           events=$(gh api --paginate "repos/$REPO/issues/$PR/events" \
             --jq '.[] | select(.event == "labeled") | [.label.name, .actor.login] | @tsv')
           manual=false
+          automatic=()
           for label in $current; do
             actor=$(awk -F '\t' -v label="$label" '$1 == label { actor = $2 } END { print actor }' <<< "$events")
-            if [[ $actor != "$bot" ]]; then
+            if [[ $actor == "$bot" ]]; then
+              automatic+=("$label")
+            else
               manual=true
             fi
           done
@@ -54,12 +62,17 @@ jobs:
               echo "::error::Tick exactly one box under 'Type of change' in the description, or ask a maintainer to set the label."
               exit 1
             fi
-            for label in $current; do
-              if [[ $label != "$ticked" ]]; then
-                # Another run may have removed it already
-                gh api --silent -X DELETE "repos/$REPO/issues/$PR/labels/$label" || true
-              fi
-            done
+            mapfile -t stale < <(grep -vxF "$ticked" <<< "$current")
+          else
+            # A label set by hand replaces the one set from a box
+            stale=("${automatic[@]}")
+          fi
+
+          for label in "${stale[@]}"; do
+            # Another run may have removed it already
+            [[ -z $label ]] || gh api --silent -X DELETE "repos/$REPO/issues/$PR/labels/$label" || true
+          done
+          if [[ $manual == false ]]; then
             gh api --silent -X POST "repos/$REPO/issues/$PR/labels" -f "labels[]=$ticked"
           fi
 
