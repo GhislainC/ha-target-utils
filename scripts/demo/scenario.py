@@ -12,6 +12,12 @@ TARGET_SENSORS = {
     "Ground floor lights": {"floor_id": ["ground_floor"]},
     "Night lights": {"label_id": ["night"]},
 }
+# What the card of the dashboard lists: whatever was tried in the demo before
+LIGHTS_ON = [
+    "light.bedside_lamp",
+    "light.kitchen_ceiling",
+    "light.living_room_lamp",
+]
 TEMPLATE = """{{ resolve_target({'floor_id': 'ground_floor'}, domain='light') }}
 
 {{ resolve_target({'label_id': 'night'}) }}
@@ -68,6 +74,8 @@ async def template(demo: Demo) -> None:
 
 
 async def dashboard_card(demo: Demo) -> None:
+    await demo.api("POST", "/api/services/light/turn_off", {"entity_id": "all"})
+    await demo.api("POST", "/api/services/light/turn_on", {"entity_id": LIGHTS_ON})
     async with browse(demo, 600, 300) as page:
         await page.go("/demo-house/0", "lights on downstairs")
         await page.save("dashboard-card")
