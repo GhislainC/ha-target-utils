@@ -114,6 +114,31 @@ Add a *Markdown* card with this content:
 
 ![A dashboard card listing two lights which are on](images/dashboard-card.png)
 
+## Catch up a light which joins at night
+
+When a light is added to the ground floor while the others are off for the night,
+turn it off too:
+
+```yaml
+alias: Turn off a light which joins the ground floor at night
+triggers:
+  - trigger: target_utils.entities_changed
+    target:
+      floor_id: ground_floor
+    options:
+      domain: light
+conditions:
+  - "{{ trigger.added | count > 0 }}"
+  - condition: time
+    after: "23:30:00"
+    before: "06:00:00"
+actions:
+  - action: light.turn_off
+    target:
+      entity_id: "{{ trigger.added }}"
+mode: queued
+```
+
 ## Find what a target is missing
 
 An area or label removed by mistake silently makes an automation do less. This

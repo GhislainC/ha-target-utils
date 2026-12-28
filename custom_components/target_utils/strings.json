@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Target Utils",
-        "description": "Add the template functions, the resolve action and target sensors."
+        "description": "Add the template functions, the resolve action, the trigger and target sensors."
       }
     }
   },
@@ -52,6 +52,26 @@
     "resolve": {
       "name": "Resolve target",
       "description": "Returns the entities, devices and areas a target selects.",
+      "fields": {
+        "domain": {
+          "name": "Domains",
+          "description": "Only keep the entities of these domains."
+        },
+        "expand_group": {
+          "name": "Expand groups",
+          "description": "Replace a targeted group by its members."
+        },
+        "primary_entities_only": {
+          "name": "Primary entities only",
+          "description": "Skip configuration and diagnostic entities of targeted devices, areas and floors."
+        }
+      }
+    }
+  },
+  "triggers": {
+    "entities_changed": {
+      "name": "Entities of a target changed",
+      "description": "Triggers when entities join or leave a target.",
       "fields": {
         "domain": {
           "name": "Domains",

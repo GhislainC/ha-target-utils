@@ -15,6 +15,7 @@ nav = [
   { "Template functions" = "template-functions.md" },
   { "Resolve action" = "action.md" },
   { "Target sensor" = "target-sensor.md" },
+  { "Trigger" = "trigger.md" },
   { "Recipes" = "recipes.md" },
   { "Troubleshooting" = "troubleshooting.md" },
 ]

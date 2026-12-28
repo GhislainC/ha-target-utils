@@ -1,0 +1,16 @@
+entities_changed:
+  target: {}
+  fields:
+    domain:
+      example: light
+      selector:
+        text:
+          multiple: true
+    expand_group:
+      default: true
+      selector:
+        boolean:
+    primary_entities_only:
+      default: true
+      selector:
+        boolean:

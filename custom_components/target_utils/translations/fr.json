@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Target Utils",
-        "description": "Ajouter les fonctions de template, l'action de résolution et les capteurs de cible."
+        "description": "Ajouter les fonctions de template, l'action de résolution, le déclencheur et les capteurs de cible."
       }
     }
   },
@@ -52,6 +52,26 @@
     "resolve": {
       "name": "Résoudre une cible",
       "description": "Renvoie les entités, appareils et pièces sélectionnés par une cible.",
+      "fields": {
+        "domain": {
+          "name": "Domaines",
+          "description": "Ne garder que les entités de ces domaines."
+        },
+        "expand_group": {
+          "name": "Développer les groupes",
+          "description": "Remplacer un groupe ciblé par ses membres."
+        },
+        "primary_entities_only": {
+          "name": "Entités principales uniquement",
+          "description": "Ignorer les entités de configuration et de diagnostic des appareils, pièces et étages ciblés."
+        }
+      }
+    }
+  },
+  "triggers": {
+    "entities_changed": {
+      "name": "Les entités d'une cible ont changé",
+      "description": "Se déclenche quand des entités rejoignent ou quittent une cible.",
       "fields": {
         "domain": {
           "name": "Domaines",
