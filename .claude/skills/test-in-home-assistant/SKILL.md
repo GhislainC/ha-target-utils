@@ -42,7 +42,9 @@ uv run python -m scripts.demo call light.turn_off '{"entity_id": "all"}'
 uv run python -m scripts.demo call DOMAIN.ACTION '{...}' --response
 ```
 
-`render` takes a file of several templates, separated by lines of `---`.
+`render` takes a file of several templates, separated by lines of `---`. The data
+of `call` is flat: `entity_id`, `area_id` and other targets go beside the other
+fields.
 
 To test on another version, for instance the oldest supported one:
 

@@ -1,6 +1,6 @@
 # Written by Copier, do not edit: see the update-from-template guide
-_commit: f9e1a10
-_src_path: /home/ghislain/git_project/ha-integration-template
+_commit: v1.0.0
+_src_path: gh:GhislainC/ha-integration-template
 author: Ghislain Chatras
 copyright_year: '2026'
 demo_port: 8124
