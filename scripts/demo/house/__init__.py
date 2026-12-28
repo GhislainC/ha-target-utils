@@ -58,5 +58,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         devices.async_update_device(device.id, area_id=HOUSE[key][0])
     for key in NIGHT:
         if entity_id := entities.async_get_entity_id("light", "demo_home", key):
-            entities.async_update_entity(entity_id, labels={"night"})
+            # Keep the labels added while trying things
+            labels = entities.entities[entity_id].labels | {"night"}
+            entities.async_update_entity(entity_id, labels=labels)
     return True
