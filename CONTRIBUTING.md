@@ -93,15 +93,22 @@ Write for someone who has just started with Home Assistant:
 ## Pull requests
 
 Pull requests are squash merged. The title becomes the commit title and a line of
-the release notes, so say what changes for users. The description becomes the
-commit message.
+the release notes, so say what changes for users. The description stays on the
+pull request: fill in the template, with screenshots of a visible change.
 
 Each pull request has one label, which sets its section in the release notes and
 the next version: `breaking-change` or `enhancement` (minor version), `bug`,
 `documentation`, `maintenance` or `dependencies` (patch version), or
-`skip-changelog`. If you cannot set it, the maintainer does.
+`skip-changelog`. The box ticked under *Type of change* sets it. Only maintainers
+can edit labels, and a label which they set wins over the box.
 
 The `checks` and `labels` checks must pass before merging.
+
+CodeRabbit reviews the pull requests which change code, tests or workflows. For
+a change too small to need it, put `@coderabbitai ignore` alone on a line of the
+description. A comment `@coderabbitai review` asks for a review.
+
+Codecov reports coverage when Python files or `pyproject.toml` change.
 
 ## AI-assisted contributions
 

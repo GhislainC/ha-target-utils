@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# Reviews are for code: a pull request which only changes the files left out
+# below is not reviewed.
+reviews:
+  # No comment when a review is skipped
+  review_status: false
+  path_filters:
+    - "!docs/**"
+    - "!**/*.md"
+    - "!uv.lock"
+  auto_review:
+    ignore_usernames:
+      - "dependabot[bot]"

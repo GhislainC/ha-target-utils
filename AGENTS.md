@@ -78,3 +78,6 @@ Follow *Documentation* in [CONTRIBUTING.md](CONTRIBUTING.md). In short:
   unless the user asks for it.
 - In a pull request, keep the sections of the template and report only the tests
   which were run.
+- Tick exactly one box under *Type of change*, and in the checklist only what was
+  done. Leave the box about reviewing the change to the person.
+- Never invent a screenshot: say that one is missing.
