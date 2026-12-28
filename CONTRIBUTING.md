@@ -128,3 +128,5 @@ documentation.
 ## Licence
 
 Contributions are under the [MIT licence](LICENSE) of this repository.
+
+Temporary line to test the pull request automation.
