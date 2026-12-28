@@ -25,6 +25,8 @@ except the bathroom": actions understand it, and now your templates do too.
   following a target, set up from the user interface.
 - **[A trigger](https://ghislainc.github.io/ha-target-utils/trigger/)** firing
   when entities join or leave a target.
+- **[A condition](https://ghislainc.github.io/ha-target-utils/condition/)**
+  counting the entities of a target in a state.
 - **Same meaning as in actions:** targets are resolved by Home Assistant's own
   code, `exclude` included.
 

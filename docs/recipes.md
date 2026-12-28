@@ -139,6 +139,30 @@ actions:
 mode: queued
 ```
 
+## Close up when several lights were left on
+
+At midnight, turn the ground floor off only if at least two lights are still on,
+since a single one is likely kept on purpose:
+
+```yaml
+alias: Turn off the ground floor when several lights were left on
+triggers:
+  - trigger: time
+    at: "00:00:00"
+conditions:
+  - condition: target_utils.entities_in_state
+    target:
+      floor_id: ground_floor
+    options:
+      domain: light
+      state: "on"
+      at_least: 2
+actions:
+  - action: light.turn_off
+    target:
+      floor_id: ground_floor
+```
+
 ## Find what a target is missing
 
 An area or label removed by mistake silently makes an automation do less. This

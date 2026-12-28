@@ -1,7 +1,7 @@
 # Instructions for coding agents
 
 Home Assistant custom integration with template functions, an action, a
-trigger and a sensor around target dicts (entity, device, area, floor, label, exclude).
+trigger, a condition and a sensor around target dicts (entity, device, area, floor, label, exclude).
 
 [CONTRIBUTING.md](CONTRIBUTING.md) applies to you too: read it before changing
 anything.
@@ -15,7 +15,10 @@ In `custom_components/target_utils/`:
 - `services.py` and `services.yaml`: the `target_utils.resolve` action.
 - `sensor.py`: the target sensors.
 - `trigger.py` and `triggers.yaml`: the `target_utils.entities_changed` trigger.
-- `tracker.py`: follow what a target selects, for the sensors and the trigger.
+- `condition.py` and `conditions.yaml`: the `target_utils.entities_in_state`
+  condition.
+- `tracker.py`: follow what a target selects, for the sensors, the trigger and
+  the condition.
 - `config_flow.py`, `const.py`.
 
 The documentation site is in `docs/`, with its navigation in `zensical.toml`.

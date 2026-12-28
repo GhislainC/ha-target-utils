@@ -1,4 +1,7 @@
 {
+  "conditions": {
+    "entities_in_state": { "condition": "mdi:target" }
+  },
   "entity": {
     "sensor": {
       "target": { "default": "mdi:target" }

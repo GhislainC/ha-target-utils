@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Target Utils",
-        "description": "Ajouter les fonctions de template, l'action de résolution, le déclencheur et les capteurs de cible."
+        "description": "Ajouter les fonctions de template, l'action de résolution, le déclencheur, la condition et les capteurs de cible."
       }
     }
   },
@@ -73,6 +73,38 @@
       "name": "Les entités d'une cible ont changé",
       "description": "Se déclenche quand des entités rejoignent ou quittent une cible.",
       "fields": {
+        "domain": {
+          "name": "Domaines",
+          "description": "Ne garder que les entités de ces domaines."
+        },
+        "expand_group": {
+          "name": "Développer les groupes",
+          "description": "Remplacer un groupe ciblé par ses membres."
+        },
+        "primary_entities_only": {
+          "name": "Entités principales uniquement",
+          "description": "Ignorer les entités de configuration et de diagnostic des appareils, pièces et étages ciblés."
+        }
+      }
+    }
+  },
+  "conditions": {
+    "entities_in_state": {
+      "name": "Entités d'une cible dans un état",
+      "description": "Teste combien d'entités d'une cible sont dans un état.",
+      "fields": {
+        "state": {
+          "name": "État",
+          "description": "Les états qui comptent."
+        },
+        "at_least": {
+          "name": "Au moins",
+          "description": "Nombre minimal d'entités dans ces états."
+        },
+        "at_most": {
+          "name": "Au plus",
+          "description": "Nombre maximal d'entités dans ces états. Sans limite si vide."
+        },
         "domain": {
           "name": "Domaines",
           "description": "Ne garder que les entités de ces domaines."
