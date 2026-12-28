@@ -194,6 +194,15 @@ def alive(pid: int) -> bool:
     return state != "Z"
 
 
+def _ended(pid: int, seconds: int) -> bool:
+    """Wait for a process to end, and say whether it did."""
+    for _ in range(seconds * 2):
+        if not alive(pid):
+            return True
+        time.sleep(0.5)
+    return False
+
+
 def stop() -> None:
     """Stop the demo, and only the demo."""
     if (pid := running_pid()) is None:
@@ -201,12 +210,10 @@ def stop() -> None:
         PID.unlink(missing_ok=True)
         return
     os.kill(pid, signal.SIGTERM)
-    for _ in range(120):
-        if not alive(pid):
-            break
-        time.sleep(0.5)
-    else:
+    if not _ended(pid, 60):
         os.kill(pid, signal.SIGKILL)
+        if not _ended(pid, 10):
+            sys.exit(f"Process {pid} of the demo does not end")
     PID.unlink(missing_ok=True)
     print("The demo is stopped")
 

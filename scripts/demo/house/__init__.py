@@ -22,7 +22,8 @@ FLOORS = {
     "Ground floor": (0, ["Living room", "Kitchen"]),
     "First floor": (1, ["Bedroom", "Bathroom"]),
 }
-NIGHT = ("light.living_room_lamp", "light.bedside_lamp")
+# Unique IDs: the entity IDs can be changed in the interface
+NIGHT = ("living_room_lamp", "bedside_lamp")
 
 
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
@@ -55,6 +56,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     for device in dr.async_entries_for_config_entry(devices, entry.entry_id):
         key = next(iter(device.identifiers))[1]
         devices.async_update_device(device.id, area_id=HOUSE[key][0])
-    for entity_id in NIGHT:
-        entities.async_update_entity(entity_id, labels={"night"})
+    for key in NIGHT:
+        if entity_id := entities.async_get_entity_id("light", "demo_home", key):
+            entities.async_update_entity(entity_id, labels={"night"})
     return True

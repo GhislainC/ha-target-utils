@@ -74,6 +74,10 @@ Step by step, for people and for coding agents:
 ## What a change needs
 
 - One subject per pull request.
+- A feature or a fix which would help every integration (a script, a check, a
+  workflow, a guide) goes to the
+  [template](https://github.com/GhislainC/ha-integration-template), not
+  only here.
 - A test for each fix or new feature.
 - The documentation updated when the behaviour changes (see below).
 - New or changed texts in `strings.json`, in `translations/en.json` (an

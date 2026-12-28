@@ -104,6 +104,11 @@ configuration) and most of the tooling come from
 [ha-integration-template](https://github.com/GhislainC/ha-integration-template).
 Before changing one, read the `update-from-template` guide.
 
+**Improve the template, not only this repository**, when a new feature or a fix
+would help every integration: a script, a check, a workflow, a guide, a rule.
+Make it in the template, then bring it here. When you cannot (no access, or not
+asked to push), say that it belongs there.
+
 ## Git and GitHub
 
 - Never commit to `main`.

@@ -9,6 +9,10 @@ description: Keep the files shared between integrations in step with ha-integrat
 
 ## Where a change belongs
 
+Ask of each new feature or fix: would another integration want it? If so, it
+goes to the template, even when it was found here and no other repository has
+asked. A copy kept here helps one repository and drifts from the others.
+
 - **In the template**, if the other integrations should have it: workflows,
   guides, `scripts/demo/` (not the scenario), tooling, the general parts of
   `AGENTS.md` and `CONTRIBUTING.md`.

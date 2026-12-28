@@ -49,13 +49,14 @@ class Demo:
             return await r.json()
 
     async def sign_in(self) -> None:
-        """Create the account on a new instance, else use the saved token."""
+        """Create the account on a new instance, else use the saved token. Then
+        finish the onboarding, which an earlier start may have left halfway."""
+        client_id = f"{self.url}/"
         async with self.session.get(f"{self.url}/api/onboarding") as r:
-            # The view is gone once onboarding is over
+            # The view is gone once a restart follows the onboarding
             steps = await r.json() if r.status == 200 else []
         done = {step["step"] for step in steps if step["done"]}
         if steps and "user" not in done:
-            client_id = f"{self.url}/"
             user = {
                 "client_id": client_id,
                 "name": "Demo",
@@ -72,21 +73,21 @@ class Demo:
             )
             instance.TOKEN.touch(mode=0o600)
             instance.TOKEN.write_text(json.dumps(self.tokens))
-            await self.api("POST", "/api/onboarding/core_config")
-            await self.api("POST", "/api/onboarding/analytics")
-            await self.api(
-                "POST",
-                "/api/onboarding/integration",
-                {"client_id": client_id, "redirect_uri": client_id},
+        else:
+            if not instance.TOKEN.exists():
+                raise DemoError("No token for this instance: run `reset`, then `start`")
+            saved = json.loads(instance.TOKEN.read_text())
+            fresh = await self._token(
+                {
+                    "grant_type": "refresh_token",
+                    "refresh_token": saved["refresh_token"],
+                }
             )
-            return
-        if not instance.TOKEN.exists():
-            raise DemoError("No token for this instance: run `reset`, then `start`")
-        saved = json.loads(instance.TOKEN.read_text())
-        fresh = await self._token(
-            {"grant_type": "refresh_token", "refresh_token": saved["refresh_token"]}
-        )
-        self.tokens = {**saved, **fresh}
+            self.tokens = {**saved, **fresh}
+        answers = {"integration": {"client_id": client_id, "redirect_uri": client_id}}
+        for step in ("core_config", "analytics", "integration"):
+            if steps and step not in done:
+                await self.api("POST", f"/api/onboarding/{step}", answers.get(step))
 
     async def request(self, method: str, path: str, body: Any = None) -> str:
         headers = {"Authorization": f"Bearer {self.tokens['access_token']}"}

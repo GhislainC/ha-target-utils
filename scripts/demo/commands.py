@@ -17,6 +17,8 @@ from .client import Demo, DemoError
 async def run(args: argparse.Namespace) -> None:
     async with aiohttp.ClientSession() as session:
         demo = Demo(session, scenario.PORT)
+        if args.command != "start":
+            _check_listener(demo.port)
         try:
             match args.command:
                 case "start":
@@ -29,6 +31,14 @@ async def run(args: argparse.Namespace) -> None:
                     await _shots(demo, args.names, args.apply)
         except (DemoError, aiohttp.ClientError) as error:
             sys.exit(str(error))
+
+
+def _check_listener(port: int) -> None:
+    """Make sure that the demo is what answers: the account's password is public,
+    and another Home Assistant on this port must not receive it."""
+    pid = instance.running_pid()
+    if pid is None or ("127.0.0.1", port) not in instance.listeners(pid):
+        sys.exit(f"The demo does not listen on port {port}: `stop`, then `start`")
 
 
 async def _start(demo: Demo) -> None:
@@ -133,22 +143,25 @@ async def _shots(demo: Demo, names: list[str], apply: bool) -> None:
     if unknown := set(names) - set(scenario.SHOTS):
         sys.exit(f"Unknown: {unknown}. Known: {', '.join(scenario.SHOTS)}")
     await demo.sign_in()
-    for language in scenario.LANGUAGES:
-        demo.lang = language
-        await scenario.set_language(demo)
-        for name in names or scenario.SHOTS:
-            await scenario.SHOTS[name](demo)
-    if len(scenario.LANGUAGES) > 1:
-        # Leave the demo as it was
-        demo.lang = scenario.LANGUAGES[0]
-        await scenario.set_language(demo)
+    names = names or list(scenario.SHOTS)
+    try:
+        for language in scenario.LANGUAGES:
+            demo.lang = language
+            await scenario.set_language(demo)
+            for name in names:
+                await scenario.SHOTS[name](demo)
+    finally:
+        # Leave the demo as it was, even after a failure
+        if len(scenario.LANGUAGES) > 1:
+            demo.lang = scenario.LANGUAGES[0]
+            await scenario.set_language(demo)
     if apply:
-        for shot in sorted(instance.SHOTS.glob("*/*.png")):
-            language = shot.parent.name
-            if language not in scenario.LANGUAGES or (names and shot.stem not in names):
-                continue
+        # Only what this run took: older images may still be there
+        for language in scenario.LANGUAGES:
             docs = instance.ROOT / "docs"
             if (docs / language).is_dir():
                 docs /= language
-            shutil.copy(shot, docs / "images" / shot.name)
-            print(f"-> {(docs / 'images' / shot.name).relative_to(instance.ROOT)}")
+            for name in names:
+                image = docs / "images" / f"{name}.png"
+                shutil.copy(instance.SHOTS / language / image.name, image)
+                print(f"-> {image.relative_to(instance.ROOT)}")
