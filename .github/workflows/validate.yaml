@@ -49,6 +49,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
+          # The coverage step compares with the parent
+          fetch-depth: 2
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
       - if: matrix.homeassistant == 'locked'
         run: uv run --locked pytest -v --cov --cov-report=term --cov-report=xml
@@ -59,8 +61,19 @@ jobs:
           uv run --isolated --no-project --python 3.14
           --with "pytest-homeassistant[bluetooth]==$HOMEASSISTANT"
           pytest -v
+      # No report on a pull request which changes no code or test. HEAD is the
+      # merge commit there, so its first parent is the base.
+      - id: coverage
+        if: matrix.homeassistant == 'locked'
+        run: |
+          if [[ $GITHUB_EVENT_NAME == pull_request ]] &&
+            git diff --quiet HEAD^1 -- '*.py' pyproject.toml; then
+            echo "upload=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "upload=true" >> "$GITHUB_OUTPUT"
+          fi
       # Codecov being down must not block a merge
-      - if: matrix.homeassistant == 'locked'
+      - if: steps.coverage.outputs.upload == 'true'
         continue-on-error: true
         uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32  # v7.2.0
         with:
