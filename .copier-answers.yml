@@ -1,0 +1,14 @@
+# Written by Copier, do not edit: see the update-from-template guide
+_commit: v1.0.2
+_src_path: gh:GhislainC/ha-integration-template
+author: Ghislain Chatras
+copyright_year: '2026'
+demo_port: 8124
+description: Template functions, an action and a sensor around Home Assistant targets.
+domain: target_utils
+french_docs: false
+github_owner: GhislainC
+min_homeassistant: 2026.11.0
+project_name: Target Utils
+repository: ha-target-utils
+test_homeassistant: 2026.12.3

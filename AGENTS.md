@@ -25,10 +25,36 @@ uv run pytest                                   # all tests
 uv run pytest tests/test_template.py -k NAME   # some tests
 uv run prek run --all-files                     # lint, format, type check
 uv run --group docs zensical build --clean --strict   # documentation
+uv run python -m scripts.demo start             # a throwaway Home Assistant
 ```
 
 Always go through `uv run`, never a global Python or `pip`. The tests and `prek`
 must pass before you say the work is done. Say what you did not run.
+
+## Guides
+
+Read the guide before doing what it covers. They are agent skills, in
+`.claude/skills/` (`.agents/skills/` is the same folder).
+
+- [Test in Home Assistant](.claude/skills/test-in-home-assistant/SKILL.md): the
+  demo instance, a development instance, or a real installation.
+- [Take screenshots](.claude/skills/take-screenshots/SKILL.md): for the
+  documentation, the README or a pull request.
+- [Follow up a pull request](.claude/skills/follow-up-pull-request/SKILL.md):
+  checks and review comments.
+- [Fix an upstream break](.claude/skills/fix-upstream-break/SKILL.md): the tests
+  fail on a new Home Assistant.
+- [Release](.claude/skills/release/SKILL.md): for the maintainer.
+- [Update from the template](.claude/skills/update-from-template/SKILL.md): the
+  files shared between integrations.
+
+## A real Home Assistant
+
+- Try a change in the demo instance first, which is yours to break.
+- Someone's own installation, the one which runs their home: read from it only
+  when they ask you to test there. Ask before each write: installing files,
+  restarting, creating or changing anything.
+- Stop only the processes which you started.
 
 ## Python and Home Assistant
 
@@ -69,7 +95,19 @@ Follow *Documentation* in [CONTRIBUTING.md](CONTRIBUTING.md). In short:
 - The README stays a short presentation. Details go in `docs/`.
 - Write for beginners: the user interface first, then YAML.
 - Run every example before stating its result. Do not invent output.
-- Screenshots come from a demo installation, never from the user's.
+- Screenshots come from the demo instance, never from the user's.
+
+## Shared files
+
+The workflows, the guides, `scripts/demo/` (except the scenario and its
+configuration) and most of the tooling come from
+[ha-integration-template](https://github.com/GhislainC/ha-integration-template).
+Before changing one, read the `update-from-template` guide.
+
+**Improve the template, not only this repository**, when a new feature or a fix
+would help every integration: a script, a check, a workflow, a guide, a rule.
+Make it in the template, then bring it here. When you cannot (no access, or not
+asked to push), say that it belongs there.
 
 ## Git and GitHub
 

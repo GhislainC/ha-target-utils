@@ -88,8 +88,14 @@ jobs:
         with:
           persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
-      # Strict: a broken link, anchor or image fails
-      - run: uv run --locked --only-group docs zensical build --clean --strict
+      # Strict: a broken link, anchor or image fails.
+      # zensical.toml first: the other languages go in folders of its site
+      - run: |
+          set -euo pipefail
+          for config in zensical.toml zensical.*.toml; do
+            [[ -e $config ]] || continue
+            uv run --locked --only-group docs zensical build --clean --strict -f "$config"
+          done
 
   hassfest:
     runs-on: ubuntu-24.04

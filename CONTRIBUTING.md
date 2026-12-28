@@ -49,9 +49,35 @@ uv run --isolated --no-project --python 3.14 \
 The tests also run on each new Home Assistant beta and release, and an issue is
 opened if they fail.
 
+To try a change in a running Home Assistant:
+
+```shell
+uv run python -m scripts.demo start
+```
+
+## Guides
+
+Step by step, for people and for coding agents:
+
+- [Test in Home Assistant](.claude/skills/test-in-home-assistant/SKILL.md): the
+  demo instance, a development instance, or a real installation.
+- [Take screenshots](.claude/skills/take-screenshots/SKILL.md): for the
+  documentation, the README or a pull request.
+- [Follow up a pull request](.claude/skills/follow-up-pull-request/SKILL.md):
+  checks and review comments.
+- [Fix an upstream break](.claude/skills/fix-upstream-break/SKILL.md): the tests
+  fail on a new Home Assistant.
+- [Release](.claude/skills/release/SKILL.md): for the maintainer.
+- [Update from the template](.claude/skills/update-from-template/SKILL.md): the
+  files shared between integrations.
+
 ## What a change needs
 
 - One subject per pull request.
+- A feature or a fix which would help every integration (a script, a check, a
+  workflow, a guide) goes to the
+  [template](https://github.com/GhislainC/ha-integration-template), not
+  only here.
 - A test for each fix or new feature.
 - The documentation updated when the behaviour changes (see below).
 - New or changed texts in `strings.json`, in `translations/en.json` (an
@@ -86,7 +112,7 @@ Write for someone who has just started with Home Assistant:
   their result.
 - Use clear, short sentences, and headings which say what the reader wants to do.
 - Give every image an alternative text, and never rely on colour alone.
-- Take screenshots from a demo installation: never show personal names,
+- Take screenshots from the demo instance: never show personal names,
   addresses or devices. Keep each image under 500 kB, in `docs/images/`.
 - A new page is added to `nav` in [zensical.toml](zensical.toml).
 

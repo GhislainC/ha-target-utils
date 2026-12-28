@@ -9,3 +9,5 @@ tests/testing_config/
 # Documentation site
 site/
 .cache/
+# Throwaway Home Assistant of scripts/demo
+.demo/
