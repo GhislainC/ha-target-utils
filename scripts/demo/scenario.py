@@ -115,15 +115,19 @@ async def condition_editor(demo: Demo) -> None:
         "actions": [],
     }
     await demo.api("POST", "/api/config/automation/config/lights_left", automation)
-    await demo.api("POST", "/api/services/light/turn_off", {"entity_id": "all"})
-    async with browse(demo, 1000, 1000) as page:
-        await page.go("/config/automation/edit/lights_left", "Entities of a target")
-        await page.page.get_by_text("Entities of a target").first.click()
-        # Turned on with the editor open: its mark of the condition follows
-        await demo.api("POST", "/api/services/light/turn_on", {"entity_id": LIGHTS_ON})
-        await page.settle()
-        await page.save("condition-editor")
-    await demo.api("DELETE", "/api/config/automation/config/lights_left")
+    try:
+        await demo.api("POST", "/api/services/light/turn_off", {"entity_id": "all"})
+        async with browse(demo, 1000, 1000) as page:
+            await page.go("/config/automation/edit/lights_left", "Entities of a target")
+            await page.page.get_by_text("Entities of a target").first.click()
+            # Turned on with the editor open: its mark of the condition follows
+            await demo.api(
+                "POST", "/api/services/light/turn_on", {"entity_id": LIGHTS_ON}
+            )
+            await page.settle()
+            await page.save("condition-editor")
+    finally:
+        await demo.api("DELETE", "/api/config/automation/config/lights_left")
 
 
 # name of the image -> how to take it
