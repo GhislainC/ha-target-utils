@@ -6,5 +6,8 @@
   },
   "services": {
     "resolve": { "service": "mdi:target" }
+  },
+  "triggers": {
+    "entities_changed": { "trigger": "mdi:target" }
   }
 }

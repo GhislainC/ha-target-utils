@@ -26,8 +26,10 @@ To count those which are on:
 
 ## Get told when the selection changes
 
-For a sensor named *Night lights*, this automation reports each change of the
-entities it selects, for example when you give the label to one more light:
+To know which entities joined or left, without a sensor, use the
+[trigger](trigger.md). With a sensor, the automation gets the whole list:
+for a sensor named *Night lights*, this one reports each change of the entities it
+selects, for example when you give the label to one more light:
 
 ```yaml
 alias: Tell me when the night lights change
