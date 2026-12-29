@@ -16,6 +16,7 @@ nav = [
   { "Resolve action" = "action.md" },
   { "Target sensor" = "target-sensor.md" },
   { "Trigger" = "trigger.md" },
+  { "Condition" = "condition.md" },
   { "Recipes" = "recipes.md" },
   { "Troubleshooting" = "troubleshooting.md" },
 ]

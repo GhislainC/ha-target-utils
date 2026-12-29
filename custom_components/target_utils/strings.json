@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Target Utils",
-        "description": "Add the template functions, the resolve action, the trigger and target sensors."
+        "description": "Add the template functions, the resolve action, the trigger, the condition and target sensors."
       }
     }
   },
@@ -73,6 +73,38 @@
       "name": "Entities of a target changed",
       "description": "Triggers when entities join or leave a target.",
       "fields": {
+        "domain": {
+          "name": "Domains",
+          "description": "Only keep the entities of these domains."
+        },
+        "expand_group": {
+          "name": "Expand groups",
+          "description": "Replace a targeted group by its members."
+        },
+        "primary_entities_only": {
+          "name": "Primary entities only",
+          "description": "Skip configuration and diagnostic entities of targeted devices, areas and floors."
+        }
+      }
+    }
+  },
+  "conditions": {
+    "entities_in_state": {
+      "name": "Entities of a target in a state",
+      "description": "Tests how many entities of a target are in a state.",
+      "fields": {
+        "state": {
+          "name": "State",
+          "description": "The states which count."
+        },
+        "at_least": {
+          "name": "At least",
+          "description": "Lowest number of entities in these states."
+        },
+        "at_most": {
+          "name": "At most",
+          "description": "Highest number of entities in these states. No limit if empty."
+        },
         "domain": {
           "name": "Domains",
           "description": "Only keep the entities of these domains."

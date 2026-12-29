@@ -1,0 +1,34 @@
+entities_in_state:
+  target: {}
+  fields:
+    state:
+      required: true
+      context:
+        filter_target: target
+      selector:
+        state:
+          multiple: true
+    at_least:
+      default: 1
+      selector:
+        number:
+          min: 0
+          mode: box
+    at_most:
+      selector:
+        number:
+          min: 0
+          mode: box
+    domain:
+      example: light
+      selector:
+        text:
+          multiple: true
+    expand_group:
+      default: true
+      selector:
+        boolean:
+    primary_entities_only:
+      default: true
+      selector:
+        boolean:

@@ -1,6 +1,7 @@
 # Target Utils
 
-Template functions, an action, a trigger and a sensor for Home Assistant
+Template functions, an action, a trigger, a condition and a sensor
+for Home Assistant
 [targets](https://www.home-assistant.io/docs/scripts/perform-actions/#targeting-areas-and-devices).
 
 ## What is a target?
@@ -33,6 +34,7 @@ so a target means here exactly what it means in an action.
 | [Resolve action](action.md) | get the same answer in an automation or script, without templates |
 | [Target sensor](target-sensor.md) | follow a target on a dashboard or in a trigger |
 | [Trigger](trigger.md) | start an automation when entities join or leave a target |
+| [Condition](condition.md) | test how many entities of a target are in a state |
 | [Recipes](recipes.md) | copy complete, working examples |
 
 ## Start here
