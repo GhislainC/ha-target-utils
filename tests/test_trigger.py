@@ -107,6 +107,18 @@ async def test_group_members(hass: HomeAssistant) -> None:
     assert await _changes(hass, calls) == [(["light.two"], [])]
 
 
+async def test_group_not_expanded(hass: HomeAssistant) -> None:
+    """A group which is not expanded stays itself, whatever its members."""
+    await setup_integration(hass)
+    group = await add_group(hass, "light.room", ["light.one"])
+    calls = await _automate(hass, {"entity_id": "light.room"}, expand_group=False)
+
+    assert isinstance(group.group, GenericGroup)
+    group.group.member_entity_ids = ["light.one", "light.two"]
+    group.async_write_ha_state()
+    assert await _changes(hass, calls) == []
+
+
 async def test_group_reload(hass: HomeAssistant) -> None:
     """A registered group which is reloaded reports nothing, but its new members."""
     await setup_integration(hass)

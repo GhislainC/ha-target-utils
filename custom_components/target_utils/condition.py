@@ -9,6 +9,7 @@ from homeassistant.core import (
     Event,
     EventStateChangedData,
     HomeAssistant,
+    async_noop,
     callback,
 )
 from homeassistant.helpers import config_validation as cv
@@ -106,7 +107,7 @@ class EntitiesInStateCondition(Condition):
     async def _async_track_changes(self, action: Callable[[], None]) -> CALLBACK_TYPE:
         """Call action on a change of the selection or of a selected state."""
         selected: set[str] | None = None
-        unsub_states: CALLBACK_TYPE | None = None
+        unsub_states: CALLBACK_TYPE = async_noop
 
         @callback
         def state_changed(event: Event[EventStateChangedData]) -> None:
@@ -124,8 +125,7 @@ class EntitiesInStateCondition(Condition):
             unsub_states = async_track_state_change_event(
                 self._hass, entities, state_changed
             )
-            if previous:
-                previous()
+            previous()
             if not first:
                 action()
 
@@ -141,8 +141,7 @@ class EntitiesInStateCondition(Condition):
         @callback
         def stop() -> None:
             stop_tracker()
-            if unsub_states:
-                unsub_states()
+            unsub_states()
 
         return stop
 
