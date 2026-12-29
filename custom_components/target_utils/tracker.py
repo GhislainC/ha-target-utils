@@ -187,6 +187,11 @@ class TargetTracker:
         if self._ignore:
             watched.discard(self._ignore)
         loaded = group.get_group_entities(self.hass)
+        self._groups -= {
+            entity_id
+            for entity_id in self._groups
+            if entity_id not in loaded and self._is_not_a_group_anymore(entity_id)
+        }
         self._groups.update(
             entity_id
             for entity_id in watched
@@ -209,6 +214,18 @@ class TargetTracker:
         )
         if previous:
             previous()
+
+    @callback
+    def _is_not_a_group_anymore(self, entity_id: str) -> bool:
+        """Return True if a group was deleted, not just unloaded.
+
+        Its ID may then go to another entity, which must not be waited for.
+        """
+        if entity_id.startswith(group.ENTITY_PREFIX):
+            return False
+        if (state := self.hass.states.get(entity_id)) is None:
+            return er.async_get(self.hass).async_get(entity_id) is None
+        return state.state != STATE_UNAVAILABLE
 
     @callback
     def _stop(self) -> None:

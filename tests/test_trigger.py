@@ -151,6 +151,28 @@ async def test_group_deleted(hass: HomeAssistant) -> None:
     assert await _changes(hass, calls) == [(["light.room"], ["light.one"])]
 
 
+async def test_group_replaced(hass: HomeAssistant) -> None:
+    """An entity which takes the ID of a deleted group is not waited for."""
+    await setup_integration(hass)
+    registry = er.async_get(hass)
+    registry.async_get_or_create(
+        "light", "test", "light.room", suggested_object_id="room"
+    )
+    group = await add_group(hass, "light.room", ["light.one"])
+    area = add_area(hass, "Kitchen")
+    calls = await _automate(hass, {"entity_id": "light.room", "area_id": area})
+
+    registry.async_remove("light.room")
+    await group.async_remove()
+    assert await _changes(hass, calls) == [(["light.room"], ["light.one"])]
+    add_entity(hass, "room")
+    hass.states.async_set("light.room", "unavailable")
+    await hass.async_block_till_done()
+
+    add_entity(hass, "ceiling", area_id=area)
+    assert await _changes(hass, calls) == [(["light.ceiling"], [])]
+
+
 async def test_all_is_rejected(hass: HomeAssistant) -> None:
     """As in every trigger of Home Assistant, `all` is not a target."""
     await setup_integration(hass)

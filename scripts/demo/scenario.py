@@ -95,12 +95,16 @@ async def target_sensor_form(demo: Demo) -> None:
 async def trigger_editor(demo: Demo) -> None:
     example = yaml_blocks("trigger.md")[0]
     await demo.api("POST", "/api/config/automation/config/night_lights", example)
-    async with browse(demo, 1000, 900) as page:
-        await page.go("/config/automation/edit/night_lights", "Entities of a target")
-        await page.page.get_by_text("Entities of a target").first.click()
-        await page.settle()
-        await page.save("trigger-editor")
-    await demo.api("DELETE", "/api/config/automation/config/night_lights")
+    try:
+        async with browse(demo, 1000, 900) as page:
+            await page.go(
+                "/config/automation/edit/night_lights", "Entities of a target"
+            )
+            await page.page.get_by_text("Entities of a target").first.click()
+            await page.settle()
+            await page.save("trigger-editor")
+    finally:
+        await demo.api("DELETE", "/api/config/automation/config/night_lights")
 
 
 # name of the image -> how to take it
