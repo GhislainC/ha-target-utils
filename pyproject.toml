@@ -12,7 +12,7 @@ dev = [
     "pytest-cov",
     # Home Assistant and its pytest fixtures, one release per Home Assistant
     # version. The extra pins habluetooth, without which every test fails.
-    "pytest-homeassistant[bluetooth]==2026.12.3",
+    "pytest-homeassistant[bluetooth]==2026.12.4",
     "ruff",
     "shellcheck-py>=0.12.0.1",
     "ty",
